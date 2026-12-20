@@ -302,6 +302,8 @@ void test_get_array_from_pair()
     const myjson_t *elem = myjson_get_arr_elem(arr, 0);
     myjson_print(elem);
 
+    printf("Number of elements in array: %zu", myjson_get_arr_len(arr));
+
     myjson_free_root(root);
 
     printf("\n--- END: TEST TOKENIZER AND PARSER ---\n");
