@@ -2171,3 +2171,13 @@ const myjson_t* myjson_get_arr_from_pair(const myjson_t *pair)
     }
     return NULL;
 }
+
+size_t myjson_get_arr_len(const myjson_t *arr)
+{
+    if (!arr || arr->root->type != MJ_NODE_ARRAY) {
+        fprintf(stderr, "FAIL: Argument is null or is not array type\n");
+        return 0;
+    }
+    mj_arr_node_t *arr_node = arr->root->node;
+    return arr_node->count;
+}
