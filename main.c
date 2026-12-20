@@ -309,6 +309,27 @@ void test_get_array_from_pair()
     printf("\n--- END: TEST TOKENIZER AND PARSER ---\n");
 }
 
+void test_get_obj_from_pair()
+{
+    printf("\n--- START: TEST GET ARRAY ELEM---\n");
+
+    const char *str = "{\"a\":{\"b\":10}}";
+
+    printf("%s\n", str);
+
+    myjson_t *root = myjson_create();
+    myjson_parse(root, str);
+
+    const myjson_t *pair = myjson_get_obj_pair(root, MJ_STR("a"));
+    const myjson_t *obj = myjson_get_obj_from_pair(pair);
+
+    myjson_print(obj);
+
+    myjson_free_root(root);
+
+    printf("\n--- END: TEST TOKENIZER AND PARSER ---\n");
+}
+
 int main () 
 {
     test();
@@ -339,6 +360,9 @@ int main ()
     printf("\n");
 
     test_get_array_from_pair();
+    printf("\n");
+
+    test_get_obj_from_pair();
     printf("\n");
 
     printf("myjson lib\n");
