@@ -2168,6 +2168,7 @@ const myjson_t* myjson_get_arr_from_pair(const myjson_t *pair)
             node->wrapper = wrap;
             return wrap;
         }
+        return node->wrapper;
     }
     return NULL;
 }
@@ -2197,6 +2198,7 @@ const myjson_t* myjson_get_obj_from_pair(const myjson_t *pair)
             node->wrapper = wrap;
             return wrap;
         }
+        return node->wrapper;
     }
     return NULL;
 }
