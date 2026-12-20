@@ -2152,3 +2152,22 @@ int myjson_get_bool_from_pair(const myjson_t *pair)
     }
     return 0;
 }
+
+const myjson_t* myjson_get_arr_from_pair(const myjson_t *pair)
+{
+    if (!pair || pair->root->type != MJ_NODE_PAIR) {
+        fprintf(stderr, "FAIL: Argument is null or is not pair type\n");
+        return NULL;
+    }
+    mj_pair_node_t *pair_node = pair->root->node;
+    mj_node_t *node = pair_node->value;
+    if (node->type == MJ_NODE_ARRAY) {
+        if (!node->wrapper) {
+            myjson_t *wrap = malloc(sizeof(*wrap));
+            wrap->root = node;
+            node->wrapper = wrap;
+            return wrap;
+        }
+    }
+    return NULL;
+}

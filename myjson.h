@@ -92,6 +92,7 @@ int myjson_get_int_from_pair(const myjson_t *pair);
 double myjson_get_double_from_pair(const myjson_t *pair);
 int myjson_get_bool_from_pair(const myjson_t *pair);
 const myjson_t *myjson_get_arr_elem(const myjson_t *root, size_t idx);
+const myjson_t *myjson_get_arr_from_pair(const myjson_t *pair);
 
 int myjson_parse(myjson_t *mj, const char *json);
 void myjson_print(const myjson_t *mj);
