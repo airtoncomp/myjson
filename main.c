@@ -313,17 +313,26 @@ void test_get_obj_from_pair()
 {
     printf("\n--- START: TEST GET ARRAY ELEM---\n");
 
-    const char *str = "{\"a\":{\"b\":10}}";
+    //const char *str = "{\"a\":{\"b\":10, \"c\":20}}";
+    const char *str = "{\"master\":{\"a\":5, \"b\":10, \"c\":20}}";
+    //const char *str = "{\"R\":0,\"G\":0,\"B\":0}";
 
     printf("%s\n", str);
 
     myjson_t *root = myjson_create();
     myjson_parse(root, str);
 
-    const myjson_t *pair = myjson_get_obj_pair(root, MJ_STR("a"));
-    const myjson_t *obj = myjson_get_obj_from_pair(pair);
+    const myjson_t *pair = myjson_get_obj_pair(root, MJ_STR("master"));
+    myjson_print(pair);
+    printf("\n");
 
+    const myjson_t *obj = myjson_get_obj_from_pair(pair);
     myjson_print(obj);
+    printf("\n");
+
+    pair = myjson_get_obj_pair(root, MJ_STR("a"));
+    myjson_print(pair);
+    printf("\n");
 
     myjson_free_root(root);
 
@@ -332,7 +341,7 @@ void test_get_obj_from_pair()
 
 int main () 
 {
-    test();
+ /*   test();
     printf("\n");
 
     test_object();
@@ -361,7 +370,7 @@ int main ()
 
     test_get_array_from_pair();
     printf("\n");
-
+*/
     test_get_obj_from_pair();
     printf("\n");
 
