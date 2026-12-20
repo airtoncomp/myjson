@@ -245,7 +245,6 @@ static int scan_str(const char **cptr, mjtok_t *out)
                 continue;
             }
         }
-        MJ_RET_ERR_ON_TRUE(!isalpha((unsigned char) **cptr), "Invalid string");
     } 
 
     out->type = MJTOK_STRING;
