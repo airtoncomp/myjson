@@ -330,7 +330,7 @@ void test_get_obj_from_pair()
     myjson_print(obj);
     printf("\n");
 
-    pair = myjson_get_obj_pair(root, MJ_STR("a"));
+    pair = myjson_get_obj_pair(obj, MJ_STR("a"));
     myjson_print(pair);
     printf("\n");
 
